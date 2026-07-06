@@ -5,7 +5,9 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import com.automation.config.ConfigReader;
 import com.automation.constants.AppConstants;
+import com.automation.driver.DriverFactory;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
@@ -17,10 +19,8 @@ public class BaseTest {
 	@BeforeMethod
 	public void setup() {
 		
-		WebDriverManager.chromedriver().setup();
-		driver = new ChromeDriver();
-		driver.manage().window().maximize();
-		driver.get(AppConstants.BASE_URL);
+		driver = DriverFactory.initializeDriver();
+		driver.get(ConfigReader.getProperty("base.url"));
 				
 	}
 	
